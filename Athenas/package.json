@@ -1,0 +1,22 @@
+{
+    "name": "athenas",
+    "version": "1.0.0",
+    "description": "Athenas - Package manager and registry engine built from scratch",
+    "author": "Athenas Team",
+    "license": "MIT",
+    "bin": {
+        "athenas": "./bin/athenas.exe"
+    },
+    "scripts": {
+        "build": "g++ -std=c++17 -o bin/athenas.exe src/cli.cpp -lws2_32",
+        "build:server": "g++ -std=c++17 -o bin/athenas-server.exe src/server.cpp -lws2_32",
+        "build:all": "npm run build && npm run build:server",
+        "start": "bin/athenas-server.exe",
+        "dev": "bin/athenas-server.exe 4873 ./registry"
+    },
+    "engines": {
+        "athenas": ">=1.0.0"
+    },
+    "dependencies": {},
+    "devDependencies": {}
+}

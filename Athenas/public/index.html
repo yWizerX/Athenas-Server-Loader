@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athenas Registry</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 800px;
+            padding: 40px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .version {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #1a1a2e;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .endpoints {
+            text-align: left;
+            background: #12121a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .endpoint {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #1a1a2e;
+        }
+        .endpoint:last-child { border-bottom: none; }
+        .method {
+            font-family: monospace;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            min-width: 60px;
+            text-align: center;
+        }
+        .method.get { background: #22c55e22; color: #22c55e; }
+        .method.post { background: #3b82f622; color: #3b82f6; }
+        .path {
+            font-family: monospace;
+            color: #a0a0a0;
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">ATHENAS</div>
+        <div class="version">Package Registry Engine v2.0</div>
+
+        <div class="status">
+            <div class="status-dot"></div>
+            <span>Server Running</span>
+        </div>
+
+        <div class="endpoints">
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path"><a href="/-/ping">/-/ping</a></span>
+            </div>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path"><a href="/-/packages">/-/packages</a></span>
+            </div>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path"><a href="/-/info">/-/info</a></span>
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/ (publish package)</span>
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/-/upload (multipart)</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
